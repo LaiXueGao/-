@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary":  "Implemented a new role-aware \"My\" (Profile) page. \nCreated separate components for User and Delivery profile views.\nThe Delivery profile view was specifically redesigned to match the provided screenshot, including a new header, data cards, and stylized function grids.\nUpdated the main profile page to act as a dynamic wrapper that switches views based on the user's current role.",
+  "updatedAt":  "2026-02-27T15:50:39.138170100Z"
+}

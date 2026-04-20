@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_TASK",
+  "summary":  "任务描述：根据exam.sql生成代码及后端API接口清单",
+  "updatedAt":  "2026-03-03T12:44:00.248344800Z"
+}

@@ -1,0 +1,446 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "校园跑腿",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/order/create_off_campus",
+			"style": {
+				"navigationBarTitleText": "校外代购需求",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/login/register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/user/promo/door_service",
+			"style": {
+				"navigationBarTitleText": "校外代购专题",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/service/print",
+			"style": {
+				"navigationBarTitleText": "打印服务",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/service/luggage",
+			"style": {
+				"navigationBarTitleText": "行李代搬",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/service/express",
+			"style": {
+				"navigationBarTitleText": "驿站代取",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/promo/new_user",
+			"style": {
+				"navigationBarTitleText": "新人专享",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/promo/limited_discount",
+			"style": {
+				"navigationBarTitleText": "限时减免",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/order/create",
+			"style": {
+				"navigationBarTitleText": "普通下单"
+			}
+		},
+		{
+			"path": "pages/user/order/detail",
+			"style": {
+				"navigationBarTitleText": "订单详情"
+			}
+		},
+		{
+			"path": "pages/user/order/list",
+			"style": {
+				"navigationBarTitleText": "订单管理"
+			}
+		},
+		{
+			"path": "pages/user/order/select",
+			"style": {
+				"navigationBarTitleText": "选择订单"
+			}
+		},
+		{
+			"path": "pages/user/order/history",
+			"style": {
+				"navigationBarTitleText": "历史订单"
+			}
+		},
+		{
+			"path": "pages/user/order/evaluate",
+			"style": {
+				"navigationBarTitleText": "评价订单"
+			}
+		},
+		{
+			"path": "pages/user/payment/pay",
+			"style": {
+				"navigationBarTitleText": "支付中心"
+			}
+		},
+		{
+			"path": "pages/user/payment/coupons",
+			"style": {
+				"navigationBarTitleText": "我的优惠券"
+			}
+		},
+		{
+			"path": "pages/user/payment/refund",
+			"style": {
+				"navigationBarTitleText": "售后退款"
+			}
+		},
+		{
+			"path": "pages/user/payment/points",
+			"style": {
+				"navigationBarTitleText": "积分中心",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/payment/points-detail",
+			"style": {
+				"navigationBarTitleText": "积分明细"
+			}
+		},
+		{
+			"path": "pages/user/payment/success",
+			"style": {
+				"navigationBarTitleText": "支付成功"
+			}
+		},
+		{
+			"path": "pages/user/profile/index",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/user/profile/address",
+			"style": {
+				"navigationBarTitleText": "收货地址"
+			}
+		},
+		{
+			"path": "pages/user/profile/info",
+			"style": {
+				"navigationBarTitleText": "基本信息"
+			}
+		},
+		{
+			"path": "pages/user/profile/reviews",
+			"style": {
+				"navigationBarTitleText": "服务评价"
+			}
+		},
+		{
+			"path": "pages/user/profile/complaints",
+			"style": {
+				"navigationBarTitleText": "我的投诉"
+			}
+		},
+		{
+			"path": "pages/user/profile/after-sale",
+			"style": {
+				"navigationBarTitleText": "售后单"
+			}
+		},
+		{
+			"path": "pages/user/profile/account-settings",
+			"style": {
+				"navigationBarTitleText": "账号安全"
+			}
+		},
+		{
+			"path": "pages/user/profile/change-password",
+			"style": {
+				"navigationBarTitleText": "修改支付密码"
+			}
+		},
+		{
+			"path": "pages/user/profile/address-edit",
+			"style": {
+				"navigationBarTitleText": "编辑地址"
+			}
+		},
+		{
+			"path": "pages/delivery/workbench/index",
+			"style": {
+				"navigationBarTitleText": "工作台"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/list",
+			"style": {
+				"navigationBarTitleText": "待取货清单"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/detail",
+			"style": {
+				"navigationBarTitleText": "任务详情"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/grab",
+			"style": {
+				"navigationBarTitleText": "抢单大厅",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/history",
+			"style": {
+				"navigationBarTitleText": "结算记录"
+			}
+		},
+		{
+			"path": "pages/delivery/income/index",
+			"style": {
+				"navigationBarTitleText": "收益概览"
+			}
+		},
+		{
+			"path": "pages/delivery/income/income-detail",
+			"style": {
+				"navigationBarTitleText": "流水详情"
+			}
+		},
+		{
+			"path": "pages/delivery/income/withdraw",
+			"style": {
+				"navigationBarTitleText": "提现提单"
+			}
+		},
+		{
+			"path": "pages/delivery/income/withdraw-record",
+			"style": {
+				"navigationBarTitleText": "提现记录"
+			}
+		},
+		{
+			"path": "pages/delivery/income/bank-card-list",
+			"style": {
+				"navigationBarTitleText": "我的卡包"
+			}
+		},
+		{
+			"path": "pages/delivery/income/add-bank-card",
+			"style": {
+				"navigationBarTitleText": "绑定新卡"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/identity",
+			"style": {
+				"navigationBarTitleText": "资质认证"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/index",
+			"style": {
+				"navigationBarTitleText": "服务评级"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/evaluation",
+			"style": {
+				"navigationBarTitleText": "服务态度"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/complaint",
+			"style": {
+				"navigationBarTitleText": "违规中心"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/stats",
+			"style": {
+				"navigationBarTitleText": "订单统计"
+			}
+		},
+		{
+			"path": "pages/delivery/notices/list",
+			"style": {
+				"navigationBarTitleText": "系统公告"
+			}
+		},
+		{
+			"path": "pages/delivery/notices/detail",
+			"style": {
+				"navigationBarTitleText": "公告正文"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/safety-rules",
+			"style": {
+				"navigationBarTitleText": "安全配送守则",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/feedback",
+			"style": {
+				"navigationBarTitleText": "意见与反馈",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/complaint-submit",
+			"style": {
+				"navigationBarTitleText": "异常报备",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/complaint-detail",
+			"style": {
+				"navigationBarTitleText": "申诉详情"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/evaluation-detail",
+			"style": {
+				"navigationBarTitleText": "评价详情"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/achievement",
+			"style": {
+				"navigationBarTitleText": "我的成就"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/service-info",
+			"style": {
+				"navigationBarTitleText": "服务规范"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/work-schedule",
+			"style": {
+				"navigationBarTitleText": "配送排期"
+			}
+		},
+		{
+			"path": "pages/user/profile/complaint-submit",
+			"style": {
+				"navigationBarTitleText": "发起投诉"
+			}
+		},
+		{
+			"path": "pages/user/profile/complaint-detail",
+			"style": {
+				"navigationBarTitleText": "维权进度"
+			}
+		},
+		{
+			"path": "pages/user/profile/about",
+			"style": {
+				"navigationBarTitleText": "关于我们"
+			}
+		},
+		{
+			"path": "pages/user/profile/help",
+			"style": {
+				"navigationBarTitleText": "帮助与反馈"
+			}
+		},
+		{
+			"path": "pages/user/assistant/chat",
+			"style": {
+				"navigationBarTitleText": "AI客服",
+				"navigationStyle": "custom"
+			}
+		}
+		,
+		{
+			"path": "pages/user/order/contact",
+			"style": {
+				"navigationBarTitleText": "消息对话",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/user/chat/index",
+			"style": {
+				"navigationBarTitleText": "消息",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#94A3B8",
+		"selectedColor": "#FF6B35",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "white",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "大厅",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png"
+			},
+			{
+				"pagePath": "pages/user/order/list",
+				"text": "订单",
+				"iconPath": "static/tabbar/order.png",
+				"selectedIconPath": "static/tabbar/order-active.png"
+			},
+			{
+				"pagePath": "pages/user/chat/index",
+				"text": "消息",
+				"iconPath": "static/tabbar/message.png",
+				"selectedIconPath": "static/tabbar/message-active.png"
+			},
+			{
+				"pagePath": "pages/user/profile/index",
+				"text": "我的",
+				"iconPath": "static/tabbar/profile.png",
+				"selectedIconPath": "static/tabbar/profile-active.png"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "校园指挥中心",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F8FAFC"
+	}
+}
+ 

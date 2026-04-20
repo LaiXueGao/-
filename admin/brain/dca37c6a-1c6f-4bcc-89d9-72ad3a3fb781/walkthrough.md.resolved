@@ -1,0 +1,97 @@
+# User API Backend Implementation Walkthrough
+
+## 1. Overview
+Completed the backend implementation for the User Client API of "Erand Running". The system provides Authentication, User Profile, Address, Order, and Coupon management.
+
+## 2. Changes Made
+
+### 2.1 Configuration & Dependencies
+- **Dependencies**: 
+    - `mybatis-plus-spring-boot3-starter` (3.5.7) - *Critical: use `boot3` starter for Spring Boot 3.x compatibility.*
+    - `jjwt`
+    - `fastjson2`
+    - `mysql-connector-j`
+    - `lombok`
+- **Config**: Created [application.yml](file:///d:/erandRunning-backed/erandRunning/src/main/resources/application.yml) with database and MyBatis Plus settings.
+- **Web Config**: Added [WebConfig](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/config/WebConfig.java#9-23) and [LoginInterceptor](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/interceptor/LoginInterceptor.java#13-53) for JWT authentication.
+
+### 2.2 Common Module
+- [Result.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/common/Result.java): Standardized API response wrapper.
+- [GlobalExceptionHandler.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/common/GlobalExceptionHandler.java): Centralized error handling.
+- [JwtUtils.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/common/JwtUtils.java): JWT generation and parsing.
+- [CommonController.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/CommonController.java): Generic file upload endpoint.
+
+### 2.3 Feature Modules
+| Module | Components | Description |
+| :--- | :--- | :--- |
+| **User** | [User](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/User.java#12-31), [UserMapper](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/mapper/UserMapper.java#7-10), [UserService](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/UserService.java#8-11), [UserController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/UserController.java#17-77), [AuthController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AuthController.java#13-25) | Login (Phone/WeChat), Profile management, Avatar upload. |
+| **Address** | [Address](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/Address.java#10-25), [AddressMapper](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/mapper/AddressMapper.java#7-10), [AddressService](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/AddressService.java#6-9), [AddressController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AddressController.java#14-71) | CRUD for shipping addresses, Default address handling. |
+| **Order** | [Orders](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/Orders.java#14-50), [OrderMapper](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/mapper/OrderMapper.java#7-10), [OrderService](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/OrderService.java#8-13), [OrderController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/OrderController.java#16-76) | Create, Estimate, List, Detail, Cancel orders. |
+| **Coupon** | [Coupon](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/Coupon.java#11-25), [CouponMapper](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/mapper/CouponMapper.java#7-10), [CouponService](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/CouponService.java#6-8), [CouponController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/CouponController.java#17-40) | List user coupons. |
+
+## 3. Verification Plan
+
+### 3.1 Prerequisite
+- Ensure MySQL is running on `localhost:3306`.
+- Create database `erandRunning`.
+- Run the application [ErandRunningApplication](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/ErandRunningApplication.java#6-14).
+- **IMPORTANT**: If dependencies changed, reload Maven project in your IDE.
+
+### 3.2 Verification Steps (Curl)
+
+#### **1. Authentication**
+Login to get a token.
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+-H "Content-Type: application/json" \
+-d '{"type":"phone", "phone":"13800000000", "password":"mock_password"}'
+```
+*Note: In [UserServiceImpl](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/impl/UserServiceImpl.java#17-76), password check is currently simple equality. For phone login, you need to manually insert a user with phone/password in DB first, or use "wechat" type to auto-register.*
+
+**Auto-Register via WeChat Mock:** 
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+-H "Content-Type: application/json" \
+-d '{"type":"wechat", "code":"test_code_123"}'
+```
+*Response will contain `token`. Use this token in subsequent requests as `Authorization: Bearer <token>`.*
+
+#### **2. User Profile**
+```bash
+curl -X GET http://localhost:8080/api/user/profile \
+-H "Authorization: Bearer <YOUR_TOKEN>"
+```
+
+#### **3. Address**
+Create Address:
+```bash
+curl -X POST http://localhost:8080/api/address/create \
+-H "Authorization: Bearer <YOUR_TOKEN>" \
+-H "Content-Type: application/json" \
+-d '{"contactName":"John", "contactPhone":"13800138000", "addressName":"Uni Dorm", "detailAddress":"Room 101", "isDefault":1}'
+```
+
+List Addresses:
+```bash
+curl -X GET http://localhost:8080/api/address/list \
+-H "Authorization: Bearer <YOUR_TOKEN>"
+```
+
+#### **4. Order**
+Create Order:
+```bash
+curl -X POST http://localhost:8080/api/order/create \
+-H "Authorization: Bearer <YOUR_TOKEN>" \
+-H "Content-Type: application/json" \
+-d '{"serviceType":1, "remark":"Help me buy lunch", "amount": 15.00}'
+```
+
+List Orders:
+```bash
+curl -X GET "http://localhost:8080/api/order/list?status=1" \
+-H "Authorization: Bearer <YOUR_TOKEN>"
+```
+
+## 4. Notes
+- **Database Schema**: The entities expect tables `user`, `address`, `orders`, `coupon` to exist. You may need to enable `auto-ddl` or manually create these tables matching the Entity fields.
+- **Images**: Uploaded images are stored in `src/main/resources/static/images`.

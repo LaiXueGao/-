@@ -1,0 +1,31 @@
+# 任务复盘：修复由 getCreatedAt() / setCreatedAt() 导致的编译错误
+
+## 1. 问题发现
+根据用户提供的错误截图与终端构建日志（`java: 方法引用无效`、`找不到符号`），在编译时，发现 [AdminConfigController.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminConfigController.java) 和 [AdminOrderController.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminOrderController.java) 中调用了并未定义在其对应实体类上的有关 `CreatedAt` 的 Getter 和 Setter 方法。
+
+## 2. 问题分析与定位
+我首先读取了代码项目中相关的实体类源文件（例如：[Orders.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/Orders.java), [UserCoupon.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/UserCoupon.java), [OrderLog.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/OrderLog.java)）：
+
+- 结合 MyBatis Plus 的实际源码映射，虽然对应的数据表中有列名为 `created_at` 的建表时间，但是在 Java 实体类里的对应的属性名被定为了 `createTime`：
+  ```java
+  @TableField("created_at")
+  private LocalDateTime createTime;
+  ```
+- 然而在 [AdminOrderController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminOrderController.java#20-120) 甚至 [AdminConfigController](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminConfigController.java#24-146) 里面，却以 `getCreatedAt` / `setCreatedAt` 去调用对应的 Lambda 表达式：
+  ```java
+  wrapper.orderByDesc(Orders::getCreatedAt);  // 此处应该由于字段而使用 getCreateTime 
+  ```
+
+## 3. 问题解决
+在识别了哪些类有正确的名为 `createdAt` 的属性，而哪些类应当叫做 `createTime` 之后，将两份 Controller 文件中出现的方法引用错误均已修正。
+
+* **AdminOrderController.java：**
+  将 `Orders::getCreatedAt`, `OrderLog::getCreatedAt`, `log.setCreatedAt` 全部修改为对应的 `CreateTime` 方法（`Orders::getCreateTime`, `OrderLog::getCreateTime`, `log.setCreateTime`）。
+
+* **AdminConfigController.java：**
+  将 `Coupon::getCreatedAt` 同期修改为 `Coupon::getCreateTime`，将 `uc.setCreatedAt(...)` 修正为 `uc.setCreateTime(...)`。
+
+## 4. 验证构建
+修改完毕后，我又在后端 `d:\erandRunning-backed\erandRunning` 路径下重新发起了 `mvn clean compile` 的构建指令。经过测试，编译构建顺利完成且 Exit Code 返回了 `0`。
+
+现在项目编译再无该方法引用错误的报错出现！

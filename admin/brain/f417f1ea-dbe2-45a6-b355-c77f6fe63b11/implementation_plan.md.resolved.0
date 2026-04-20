@@ -1,0 +1,36 @@
+# 微信一键授权登录实施计划
+
+## 1. 业务流程概述
+1. **用户触发**：用户点击前端“微信一键登录”按钮。
+2. **获取 Code**：前端调用 `uni.login` 插件获取微信临时登录凭证 `code`。
+3. **后端验证**：前端将 `code` 发送至后端 `/api/auth/login`。
+4. **换取 OpenID**：后端使用 `code` + `AppID` + `AppSecret` 调用微信接口 `auth.code2Session`。
+5. **用户信息处理**：
+   - 若 OpenID 已存在：返回该用户 Token。
+   - 若 OpenID 不存在：自动注册新用户，初始化默认昵称和头像，返回 Token。
+
+## 2. 后端详细步骤
+
+### 2.1 修改 [application.yml](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/resources/application.yml)
+添加微信相关配置项。
+```yaml
+wechat:
+  mini-program:
+    appid: 你的AppID
+    secret: 你的AppSecret
+```
+
+### 2.2 更新 [UserServiceImpl.java](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/impl/UserServiceImpl.java)
+- 引入 `RestTemplate` 用于发送 HTTP 请求。
+- 定义微信 API 地址：`https://api.weixin.qq.com/sns/jscode2session`。
+- 实现真实的 `code2Session` 调用。
+
+## 3. 前端详细步骤
+- 保持 [login.vue](file:///d:/bishe/erandRunning-front/pages/login/login.vue) 已有逻辑。
+- 确认为小程序环境，并在 `manifest.json` 中配置正确的 AppID。
+
+## 4. 技术栈
+- **前端**: Uni-app / Vue2
+- **后端**: Spring Boot 3.x
+- **数据库**: MySQL (MyBatis Plus)
+- **其他**: FastJSON2 (用于解析微信返回的 JSON)

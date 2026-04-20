@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "修改订单服务类型显示逻辑的详细实施计划，包括数据库、前端创建页面和订单展示列表。确保显示真实的服务名称，而不仅仅是模拟数据。",
+  "updatedAt": "2026-03-10T08:43:46.534809300Z"
+}

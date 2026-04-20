@@ -1,0 +1,19 @@
+Ïspring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/running?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: friend314
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+server:
+  port: 8081
+k *cascade08kllÙ *cascade08ÙÚÚÛ *cascade08ÛÞÞß *cascade08ßââÍ *cascade08ÍÎ*cascade08ÎÏ *cascade082Nfile:///d:/erandRunning-backed/erandRunning/src/main/resources/application.yml

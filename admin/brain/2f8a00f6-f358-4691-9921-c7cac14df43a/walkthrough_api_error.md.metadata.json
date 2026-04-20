@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary":  "解决骑手工作台刷新时，后端因缺少 `/api/delivery/workbench` 接口报错并弹出提示框的问题，使用本地模拟数据接管。",
+  "updatedAt":  "2026-02-27T09:52:31.028448300Z"
+}

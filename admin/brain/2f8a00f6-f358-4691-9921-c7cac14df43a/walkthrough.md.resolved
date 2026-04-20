@@ -1,0 +1,24 @@
+# 骑手首页改版总结 (Walkthrough)
+
+## 目标
+根据提供的UI设计截图，全新重构骑手端的工作台（首页）界面。
+
+## 修改内容
+1. **重构 [d:\erandRunning-front\pages\index\index.vue](file:///d:/erandRunning-front/pages/index/index.vue) 结构**
+   - **顶部导航 (`nav-bar-v2`)**：调整了状态栏高度的适配，增加了与右上角设置/更多按钮布局。
+   - **数据大卡片 (`data-card-v2`)**：采用白底卡片和明显的投影，突显"今日预计收入"。
+   - **悬浮的抢单大厅按钮 (`grab-order-btn-absolute`)**：全新设计，层叠在数据卡片的底部边缘，增加了 "NEW" 红色角标和醒目渐变底色，符合UI视觉焦点。
+   - **四宫格功能区 (`grid-row-v2`)**：重构了第一排的核心四功能："待接单"、"配送中"、"已完成"、"收入明细"，并加大了 Emoji 图标的尺寸与徽标状态显示。
+   - **分隔线 (`grid-divider`)**：作为区隔，下方排列更密集的九小格服务功能。
+   - **小宫格服务功能 (`grid-services-v2`)**：包含了 "收入中心"、"我的评价"、"提现管理"、"测试记录"、"身份认证ID"、"违规处理"等。各项目具有专门的小背景圆角框进行颜色区分。
+
+2. **JavaScript 逻辑同步修正**
+   - 新增/暴露了 [toggleWorkStatusSwitch](file:///d:/erandRunning-front/pages/index/index.vue#347-371) 方法绑定原生的 [switch](file:///d:/erandRunning-front/pages/delivery/workbench/index.vue#188-191) 组件。点击 switch 开关将弹出确认对话框并更新。
+
+3. **样式补充**
+   - 在底部 CSS 原有骑手样式外，添加了一整套 `.delivery-view-v2`, `.nav-bar-v2`, `.data-card-v2` 等 class，使全新设计的布局不仅美观且能保留用户端的兼容性。
+
+## 测试步骤与运行
+1. 保存文件并重新编译 Uniapp 或者重新启动小程序开发工具 / HBuilderX。
+2. 以骑手身份登录进入首页，即可看到全新布局。
+3. 可点击 "抢单大厅"、"切换状态"等功能测试可用性。

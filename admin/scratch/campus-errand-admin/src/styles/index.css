@@ -1,0 +1,38 @@
+body, html, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.beautiful-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
+  border: none !important;
+  transition: all 0.3s ease;
+}
+.beautiful-card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08) !important;
+  transform: translateY(-2px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all .3s;
+}
+.fade-transform-enter {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}

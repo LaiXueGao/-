@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="cb27c03f-c39f-413c-b9cc-e4ad47b1d3f2" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="35NjyDpUbz5p6SA3GJN9KBdq57m" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showModules" value="false" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.erandRunning [clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ErandRunningApplication.executor&quot;: &quot;Run&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/bishe - 副本 (2)/erandRunning-backed&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;模块&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\erandRunning-backed\erandRunning" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="ErandRunningApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="erandRunning" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.gk.erandrunning.ErandRunningApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26830.84" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.26830.84" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="cb27c03f-c39f-413c-b9cc-e4ad47b1d3f2" name="Changes" comment="" />
+      <created>1762957675717</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1762957675717</updated>
+      <workItem from="1762957677084" duration="412000" />
+      <workItem from="1763536562092" duration="2246000" />
+      <workItem from="1763540558062" duration="313000" />
+      <workItem from="1763540891855" duration="484000" />
+      <workItem from="1763541521509" duration="978000" />
+      <workItem from="1763542523701" duration="3582000" />
+      <workItem from="1763548062713" duration="791000" />
+      <workItem from="1763557800735" duration="105000" />
+      <workItem from="1765282062745" duration="88000" />
+      <workItem from="1765282186999" duration="29000" />
+      <workItem from="1766398915217" duration="84000" />
+      <workItem from="1766399363642" duration="8432000" />
+      <workItem from="1766738499499" duration="8901000" />
+      <workItem from="1766808849197" duration="12208000" />
+      <workItem from="1767068695711" duration="4236000" />
+      <workItem from="1767432887234" duration="2268000" />
+      <workItem from="1767622826012" duration="622000" />
+      <workItem from="1769590547049" duration="729000" />
+      <workItem from="1769762444504" duration="655000" />
+      <workItem from="1770343745544" duration="1984000" />
+      <workItem from="1770607207252" duration="1930000" />
+      <workItem from="1772180821314" duration="1243000" />
+      <workItem from="1772277536409" duration="1374000" />
+      <workItem from="1772342795768" duration="619000" />
+      <workItem from="1772437675265" duration="2965000" />
+      <workItem from="1772770640668" duration="5236000" />
+      <workItem from="1772787015815" duration="12584000" />
+      <workItem from="1773131380810" duration="2427000" />
+      <workItem from="1773209920933" duration="22057000" />
+      <workItem from="1773506515706" duration="745000" />
+      <workItem from="1773507285587" duration="411000" />
+      <workItem from="1773507715684" duration="930000" />
+      <workItem from="1773508672005" duration="731000" />
+      <workItem from="1773627477541" duration="11475000" />
+      <workItem from="1773804991821" duration="5296000" />
+      <workItem from="1775564231258" duration="2141000" />
+      <workItem from="1776244651985" duration="4455000" />
+      <workItem from="1776303353450" duration="11236000" />
+      <workItem from="1776389463999" duration="6723000" />
+      <workItem from="1776404780332" duration="9454000" />
+      <workItem from="1776418788843" duration="5514000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

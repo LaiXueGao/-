@@ -1,0 +1,21 @@
+# 订单服务类型显示优化任务
+
+## 任务背景
+在目前的系统中，多个不同的服务（如校外服务、打印服务、行李代搬等）在订单列表中统一显示为“代买咖啡”或通用的“跑腿服务”。这是因为前端订单创建页面使用了相同的或不唯一的 `serviceType`，且订单列表组件的类型映射关系不完整。
+
+## 任务目标
+1.  **统一定义服务类型映射**，确保每个具体服务都有唯一的 `serviceType`。
+2.  **更新数据库文档**，记录新的服务类型分支。
+3.  **修改所有订单创建页面**，使其在下单时发送正确的 `serviceType`。
+4.  **优化订单列表组件**，根据 `serviceType` 显示对应的名称和图标。
+
+## 待办清单
+- [ ] 定义并更新服务类型映射表 (1-10)
+- [ ] 修改 [exam.sql](file:///d:/bishe/erandRunning-backed/erandRunning/exam.sql) 中的 `service_type` 字段注释
+- [ ] 修改 [pages/user/order/create.vue](file:///d:/bishe/erandRunning-front/pages/user/order/create.vue) 的 [onLoad](file:///d:/bishe/erandRunning-front/pages/user/service/print.vue#151-154) 以处理 `type` 参数并设置 `serviceType`
+- [ ] 修改 [pages/user/order/create_off_campus.vue](file:///d:/bishe/erandRunning-front/pages/user/order/create_off_campus.vue) 发送 `serviceType: 3` (校外服务)
+- [ ] 修改 [pages/user/service/print.vue](file:///d:/bishe/erandRunning-front/pages/user/service/print.vue) 发送 `serviceType: 6` (打印服务)
+- [ ] 修改 [pages/user/service/luggage.vue](file:///d:/bishe/erandRunning-front/pages/user/service/luggage.vue) 发送 `serviceType: 7` (行李代搬)
+- [ ] 修改 [pages/user/service/express.vue](file:///d:/bishe/erandRunning-front/pages/user/service/express.vue) 发送 `serviceType: 8` (驿站代取)
+- [ ] 更新 [components/user-order-list/user-order-list.vue](file:///d:/bishe/erandRunning-front/components/user-order-list/user-order-list.vue) 的类型映射逻辑
+- [ ] 验证订单列表显示是否正确

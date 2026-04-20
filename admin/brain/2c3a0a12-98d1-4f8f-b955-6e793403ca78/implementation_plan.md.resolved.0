@@ -1,0 +1,73 @@
+# 实施方案 - 用户端 API 后端开发与前端对接
+
+## 目标描述
+完成校园跑腿系统的用户端 API 后端开发，基于 Node.js (Express) 和 MySQL 实现，并完成 UniApp 前端的对接工作。目标是实现从注册、登录到下单、查看订单的全流程功能。
+
+## 需要用户审核
+> [!IMPORTANT]
+> **数据库配置**
+> 即将创建 `server/.env` 文件。请确保本地 MySQL 服务已启动，后续需要提供数据库主机、端口、用户名和密码。默认此方案假设数据库名为 `errand_running`（需确认是否需要脚本自动创建）。
+
+## 拟议变更
+
+### 1. 后端开发 (目录: `server/`)
+将在项目根目录下创建一个新的 `server` 目录，作为一个独立的 Node.js 服务。
+
+#### [NEW] server/package.json
+- 初始化 Node.js 项目，依赖：`express`, `mysql2` (数据库驱动), `dotenv` (配置), `cors` (跨域), `jsonwebtoken` (JWT认证), `multer` (文件上传)。
+
+#### [NEW] server/src/app.js
+- 应用入口，配置中间件 (CORS, JSON Body Parser)，挂载路由。
+
+#### [NEW] server/src/config/db.js
+- 数据库连接池配置，读取 `.env` 变量。
+
+#### [NEW] server/src/routes/*.js
+- `authRoutes.js`: 登录/注册路由。
+- `userRoutes.js`: 个人信息管理。
+- `orderRoutes.js`: 订单管理。
+- `addressRoutes.js`: 地址管理。
+- `commonRoutes.js`: 文件上传与通用配置。
+
+#### [NEW] server/src/controllers/*.js
+- 对应路由的业务逻辑实现。使用 [database.sql](file:///d:/erandRunning-front/database.sql) 定义的表结构进行 SQL 操作。
+
+### 2. 前端对接 (UniApp)
+
+#### [MODIFY] utils/request.js
+- 优化错误处理逻辑。
+- 确保 `Authorization` 头正确携带 Token。
+
+#### [NEW] api/
+- 创建 `api` 目录，按模块封装请求函数，避免在 [.vue](file:///d:/erandRunning-front/App.vue) 文件中直接写 URL。
+    - `api/auth.js`
+    - `api/user.js`
+    - `api/order.js`
+    - `api/address.js`
+
+#### [MODIFY] pages/
+- 替换现有的 mock 数据或空逻辑。
+    - `pages/login/login.vue`: 对接登录接口。
+    - `pages/user/info/info.vue`: 对接个人信息获取与修改。
+    - [pages/delivery/orders/list.vue](file:///d:/erandRunning-front/pages/delivery/orders/list.vue) (及用户端订单页): 对接订单列表。
+
+## 验证计划
+
+### 自动化验证
+由于是新开发的后端，主要的验证将通过编写简单的测试脚本（使用 `node` 或 `curl`）在终端调用 API 来完成。
+
+1.  **数据库连接测试**:
+    - 运行 `node server/src/scripts/test-db.js` (需创建) 验证连接。
+2.  **API 冒烟测试**:
+    - 启动服务: `npm run dev` (在 server 目录)。
+    - 测试登录: 使用 `curl` 发送 POST 请求到 `/api/auth/login`。
+    - 测试获取信息: 使用返回的 Token 请求 `/api/user/profile`。
+
+### 手动验证 (前端)
+1.  启动 UniApp 开发服务: `npm run dev:h5`。
+    - 注：需在 `server` 端配置 CORS 允许前端端口访问。
+2.  **流程走查**:
+    - 进入登录页 -> 手机号登录 -> 成功跳转。
+    - 进入个人中心 -> 查看昵称/余额是否显示。
+    - 下单 -> 填写表单 -> 提交 -> 查看订单列表。
+

@@ -1,0 +1,20 @@
+# 后端 API 实施规划与指引
+
+## 1. 任务概述
+根据给定的表结构 [exam.sql](file:///c:/Users/%E5%B0%8F%E7%99%BD/.gemini/antigravity/scratch/campus-errand-admin/exam.sql) 以及前端 Vue2 管理系统的路由结构，分析需要向前端暴露的管理后台 API 接口，配置 Axios 网络请求层。
+
+## 2. 实施步骤
+
+### 阶段一：前端接口代码改写（已完成）
+1. 创建 [src/utils/request.js](file:///c:/Users/%E5%B0%8F%E7%99%BD/.gemini/antigravity/scratch/campus-errand-admin/src/utils/request.js) 解析统一的 Authorization 头部以及业务状态码拦截。
+2. 拆分 API 配置文件存放于 `src/api`，分别包含：
+   - 👥 `user.js`: 用户及骑手认证、黑名单拦截、人员列表。
+   - 📦 `order.js`: 订单全维度监控、售后及投诉操作、以及相关的财务状态/提现审核状态控制。
+   - ⚙️ `config.js`: 取件点、基础系统通知及服务类型的计费规则（fee_rules）、各类营销优惠券与抽成政策的增删改查。
+   - 📊 `data.js`: 获取用于构建实时大屏的核心概览数据、走势和相关收入分配记录。
+
+### 阶段二：后端开发（待用户完成）
+用户需基于以下几大核心模块搭建后台 RESTful API 服务，实现相应的数据存取逻辑。具体接口文档已在对话输出中提供列表指引。
+
+## 3. 验证与测试
+待用户在后端实现相关接口后，可直接在管理后台项目中调整环境变量以联调 API 是否畅通，同时通过 Axios 预设拦截器排查常见的 401 和 5xx 等异常。

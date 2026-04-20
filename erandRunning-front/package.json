@@ -1,0 +1,39 @@
+{
+  "name": "campus-errand-running",
+  "version": "1.0.0",
+  "description": "校园跑腿平台 - 提供快递代取、外卖配送等多种校园生活服务",
+  "main": "main.js",
+  "scripts": {
+    "dev:h5": "uni",
+    "build:h5": "uni build",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "dev:app": "uni -p app",
+    "build:app": "uni build -p app"
+  },
+  "keywords": [
+    "校园跑腿",
+    "快递代取",
+    "外卖配送",
+    "uni-app",
+    "vue"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@dcloudio/uni-app": "latest",
+    "vue": "^2.6.14"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "latest",
+    "@dcloudio/uni-template-compiler": "latest",
+    "@dcloudio/webpack-uni-mp-loader": "latest",
+    "@dcloudio/webpack-uni-pages-loader": "latest"
+  },
+  "browserslist": [
+    "Android >= 4.4",
+    "ios >= 9"
+  ]
+}
+
+

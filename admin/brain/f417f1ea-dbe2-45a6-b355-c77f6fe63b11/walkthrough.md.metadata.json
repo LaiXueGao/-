@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "成功优化了售后订单选择流程。在订单历史选择模式下，隐藏了多余的操作按钮并动态更新了页面标题，同时清理了售后申请页面的样式冗余。",
+  "updatedAt": "2026-03-13T08:47:13.981888200Z",
+  "version": "2"
+}

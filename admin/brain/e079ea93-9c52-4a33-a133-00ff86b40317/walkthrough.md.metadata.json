@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "服务类型已由 10 种精简为 6 种核心业务方案。所有入口、下单 ID、以及列表显示逻辑均已同步更新，确保业务聚焦且展示一致。",
+  "updatedAt": "2026-03-10T09:04:11.711618800Z",
+  "version": "1"
+}

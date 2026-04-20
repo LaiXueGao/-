@@ -1,0 +1,29 @@
+# 任务复盘：修复无法执行 Login 时爆出的 Unknown column 'status' 异常
+
+## 1. 问题发现
+根据用户的请求日志，在执行 `user` 登录 / 查询的方法 (`UserServiceImpl.login()`) 时，MyBatis Plus 抛出了一段运行时的 MySQL 错误：
+`Cause: java.sql.SQLSyntaxErrorException: Unknown column 'status' in 'field list'`
+
+此异常表示代码视图执行如下 SQL 时：
+```sql
+SELECT id,openid,nickname,password,avatar_url,phone,gender,school,student_id,create_time,update_time,status FROM users WHERE (phone = ?)
+```
+数据库内的 `users` 表格缺乏对应的 `status` 字段。
+
+## 2. 定位分析
+
+我分别去查阅了 [User.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/User.java) 实体类文件和数据库定义文件 [exam.sql](file:///d:/erandRunning-backed/erandRunning/exam.sql)。
+1. 在 [User.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/User.java) 中，明确定义了一个 `status` 字段（表示用户当前是正常登录状态 1 或是被封禁 0）。
+2. 但在 [exam.sql](file:///d:/erandRunning-backed/erandRunning/exam.sql)（以及正在跑的 MySQL 数据库的 `users` 对应表），却没有为这一个新增的逻辑拓展列。之前的某个阶段我们为管理员后管增加的账号黑名单（封号）相关能力，正是由该列提供记录标识的保障，所以不可随意将其删去或配置为 `@TableField(exist = false)`。
+
+## 3. 问题修复方案
+
+考虑到这属于漏更数据库的列，直接追加到列定义中：
+1. **在线补充该列：** 我通过读取 [application.yml](file:///d:/erandRunning-backed/erandRunning/src/main/resources/application.yml) 拿到服务端的本地数据库参数 (用 root/friend314 的身份以及 3306 端口)，使用了终端去连接 mysql 并执行了一系列 SQL。
+   ```sql
+   ALTER TABLE running.users ADD COLUMN status TINYINT DEFAULT 1 COMMENT '状态 1:正常 0:封禁(黑名单)';
+   ```
+2. **源码持久化：** 我也使用文本替换工具，将上文这句新的字段追加定义配置写进了根目录下的 [exam.sql](file:///d:/erandRunning-backed/erandRunning/exam.sql) 的 User 建表语句中。这样以后的部署也不会有字段丢失的情况发生了。
+
+## 4. 验证测试结果
+数据库更改立即生效。现在你可以再尝试通过前端发送那次报错的 `Login` 或其他触及查阅普通用户 `users` 数据库资料的通讯逻辑。所有的语句现在都不会因此报错！

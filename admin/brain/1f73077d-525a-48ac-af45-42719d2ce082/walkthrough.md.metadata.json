@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "已修复收入详情页默认时间显示，并明确了数据库查询逻辑。",
+  "updatedAt": "2026-03-16T02:26:59.951279300Z"
+}

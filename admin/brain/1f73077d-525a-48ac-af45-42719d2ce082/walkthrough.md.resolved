@@ -1,0 +1,19 @@
+# 任务总结：修复收入详情页默认时间与数据展示问题
+
+## 1. 问题定位
+- **数据库查询**：后端查询的是 MySQL 数据库 `running` 中的 `wallet_logs`（钱包流水）表。
+- **数据为空原因**：
+    - 前端页面默认将筛选月份硬编码为 `2025-11`。
+    - 后端接口根据传入的月份进行过滤。由于库中可能没有 2025 年 11 月的记录，因此查询结果为空。
+- **默认时间问题**：代码中没有动态获取当前时间的逻辑，而是写死了历史日期。
+
+## 2. 修改内容
+- **前端代码变更**：
+    - 修改了 [pages/delivery/income/income-detail.vue](file:///d:/bishe/erandRunning-front/pages/delivery/income/income-detail.vue)。
+    - 在 [data](file:///d:/bishe/erandRunning-front/pages/delivery/income/income-detail.vue#141-164) 中将 `selectedMonth` 设为空字符串。
+    - 添加了 [setCurrentMonth](file:///d:/bishe/erandRunning-front/pages/delivery/income/income-detail.vue#191-197) 方法，在页面加载（[onLoad](file:///d:/bishe/erandRunning-front/pages/delivery/income/income-detail.vue#184-189)）时自动获取当前月份（如 `2026-03`）并赋值。
+    - 清理了前端代码中用于展示的模拟硬编码数据，确保展示的是后端返回的真实数据。
+
+## 3. 结果验证
+- 现在打开页面将默认显示 **当前月份**（2026-03）。
+- 只要 `wallet_logs` 表中有当前登录用户在当前月份的流水记录，页面就会正常显示。

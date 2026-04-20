@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_OTHER",
+  "summary":  "专为 Java Spring Boot 后端开发定制的 API 接口文档，定义了 camelCase 风格的 JSON 字段和统一响应结构。",
+  "updatedAt":  "2025-12-22T12:19:43.127822Z"
+}

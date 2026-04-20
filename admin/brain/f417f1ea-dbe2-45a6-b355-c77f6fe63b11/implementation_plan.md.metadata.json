@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "优化售后订单选择流程，包括简化订单历史页面的选择模式 UI，隐藏不必要的交互按钮，并清理售后申请页面的冗余代码和样式。",
+  "updatedAt": "2026-03-13T08:46:26.516841800Z",
+  "version": "1"
+}

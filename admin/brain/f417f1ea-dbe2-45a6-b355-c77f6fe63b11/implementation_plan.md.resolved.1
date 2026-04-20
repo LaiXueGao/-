@@ -1,0 +1,21 @@
+# 实施计划 - 优化售后订单选择流程
+
+## 问题分析
+1. **订单选择干扰**：在订单历史页面的“选择模式”下，订单卡片上仍显示“评价订单”和“查看轨迹”按钮。这些按钮的点击事件会拦截全局的“选中”事件，且在该模式下无意义。
+2. **UI 冗余**：售后申请页面虽然删除了“联系方式”内容，但可能仍残留部分样式或空元素，用户希望界面更加精简。
+3. **交互不明确**：在选择模式下，应确保整个订单卡片均可点击且只执行“选择”操作。
+
+## 实施步骤
+
+### 1. 优化 [pages/user/order/history.vue](file:///d:/bishe/erandRunning-front/pages/user/order/history.vue) (订单历史/选择页面)
+- **隐藏操作按钮**：当 `isSelectMode` 为 true 时，隐藏订单卡片底部的 `order-actions` 区域（包含评价和轨迹按钮）。
+- **优化点击体验**：确保整个订单项在选择模式下只触发 [viewOrderDetail](file:///d:/bishe/erandRunning-front/components/user-order-list/user-order-list.vue#273-286)（即选中逻辑）。
+
+### 2. 清理 [pages/user/profile/after-sale.vue](file:///d:/bishe/erandRunning-front/pages/user/profile/after-sale.vue) (售后申请页面)
+- **移除冗余数据**：删除 [data](file:///d:/bishe/erandRunning-front/pages/user/profile/address.vue#55-62) 中的 `contactEmail` 变量。
+- **清除冗余样式**：删除 `.contact-section` 和相关表单输入的样式。
+- **检查布局**：确保没有残留的空 [view](file:///d:/bishe/erandRunning-front/pages/user/profile/complaints.vue#216-221) 占据位置。
+
+## 预期效果
+- 售后选择订单时，订单列表界面清爽，点击订单任意位置即可成功选中并返回。
+- 售后申请页面界面进一步简化，移除所有非核心字段。

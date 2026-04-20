@@ -1,0 +1,7 @@
+# 任务：修复数据库缺少 status 字段引发的运行时异常
+
+- [x] 读取 [User.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/User.java) 实体类文件，确认了 `status` 字段定义了对应的 `@TableField("status")` (1:异常 0:封禁(黑名单))。
+- [x] 读取最新的 [exam.sql](file:///d:/erandRunning-backed/erandRunning/exam.sql)，确认 `users` 建表语句中缺失了 `status` 字段。
+- [x] 读取 [application.yml](file:///d:/erandRunning-backed/erandRunning/src/main/resources/application.yml) 获取到本地 MySQL 数据库 `running` 的账号信息 (root/friend314)。
+- [x] 执行 `ALTER TABLE` 命令直接为本地运行的数据库补充该 `status` 字段，默认设为 1（正常）。
+- [x] 在 [exam.sql](file:///d:/erandRunning-backed/erandRunning/exam.sql) 中补充 `status` 字段的定义，避免日后重新构库时出现同样问题。

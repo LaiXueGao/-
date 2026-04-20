@@ -1,0 +1,272 @@
+�*{
+	"pages": [
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/login/register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "校园跑腿",
+				"navigationStyle": "custom"
+			}
+		},
+		
+		{
+			"path": "pages/user/order/create",
+			"style": {
+				"navigationBarTitleText": "创建订单"
+			}
+		},
+		{
+			"path": "pages/user/order/detail",
+			"style": {
+				"navigationBarTitleText": "订单详情"
+			}
+		},
+		{
+			"path": "pages/user/order/list",
+			"style": {
+				"navigationBarTitleText": "订单列表"
+			}
+		},
+		{
+			"path": "pages/user/order/history",
+			"style": {
+				"navigationBarTitleText": "历史订单"
+			}
+		},
+		{
+			"path": "pages/user/order/evaluate",
+			"style": {
+				"navigationBarTitleText": "评价订单"
+			}
+		},
+		{
+			"path": "pages/user/payment/pay",
+			"style": {
+				"navigationBarTitleText": "支付中心"
+			}
+		},
+		{
+			"path": "pages/user/payment/coupons",
+			"style": {
+				"navigationBarTitleText": "优惠券"
+			}
+		},
+		{
+			"path": "pages/user/payment/refund",
+			"style": {
+				"navigationBarTitleText": "退款申请"
+			}
+		},
+		{
+			"path": "pages/user/profile/index",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/user/profile/address",
+			"style": {
+				"navigationBarTitleText": "地址管理"
+			}
+		},
+		{
+			"path": "pages/user/profile/info",
+			"style": {
+				"navigationBarTitleText": "个人信息"
+			}
+		},
+		{
+			"path": "pages/user/profile/reviews",
+			"style": {
+				"navigationBarTitleText": "我的评价"
+			}
+		},
+
+		{
+			"path": "pages/user/profile/complaints",
+			"style": {
+				"navigationBarTitleText": "我的投诉"
+			}
+		},
+		{
+			"path": "pages/user/profile/after-sale",
+			"style": {
+				"navigationBarTitleText": "售后申请"
+			}
+		},
+		{
+			"path": "pages/user/profile/account-settings",
+			"style": {
+				"navigationBarTitleText": "账户设置"
+			}
+		},
+		{
+			"path": "pages/user/profile/change-password",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+			}
+		},
+		{
+			"path": "pages/user/profile/address-edit",
+			"style": {
+				"navigationBarTitleText": "编辑地址"
+			}
+		},
+		
+		{
+			"path": "pages/delivery/workbench/index",
+			"style": {
+				"navigationBarTitleText": "配送中心"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/list",
+			"style": {
+				"navigationBarTitleText": "订单大厅"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/detail",
+			"style": {
+				"navigationBarTitleText": "订单详情"
+			}
+		},
+		{
+			"path": "pages/delivery/orders/history",
+			"style": {
+				"navigationBarTitleText": "服务记录"
+			}
+		},
+		{
+			"path": "pages/delivery/income/index",
+			"style": {
+				"navigationBarTitleText": "收入中心"
+			}
+		},
+		{
+			"path": "pages/delivery/income/income-detail",
+			"style": {
+				"navigationBarTitleText": "收入明细"
+			}
+		},
+		{
+			"path": "pages/delivery/income/withdraw",
+			"style": {
+				"navigationBarTitleText": "提现管理"
+			}
+		},
+		{
+			"path": "pages/delivery/income/withdraw-record",
+			"style": {
+				"navigationBarTitleText": "提现记录"
+			}
+		},
+		{
+			"path": "pages/delivery/income/bank-card-list",
+			"style": {
+				"navigationBarTitleText": "银行卡管理"
+			}
+		},
+		{
+			"path": "pages/delivery/income/add-bank-card",
+			"style": {
+				"navigationBarTitleText": "添加银行卡"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/identity",
+			"style": {
+				"navigationBarTitleText": "身份认证"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/index",
+			"style": {
+				"navigationBarTitleText": "服务评级"
+			}
+		},
+		{
+			"path": "pages/delivery/profile/complaint",
+			"style": {
+				"navigationBarTitleText": "违规处理"
+			}
+		},
+		{
+			"path": "pages/delivery/notices/list",
+			"style": {
+				"navigationBarTitleText": "系统通知"
+			}
+		},
+		{
+			"path": "pages/delivery/notices/detail",
+			"style": {
+				"navigationBarTitleText": "通知详情"
+			}
+		},
+		{
+			"path": "pages/user/profile/complaint-submit",
+			"style": {
+				"navigationBarTitleText": "提交投诉申请"
+			}
+		},
+		{
+			"path": "pages/user/profile/complaint-detail",
+			"style": {
+				"navigationBarTitleText": "投诉详情"
+			}
+		},
+		{
+			"path": "pages/user/assistant/chat",
+			"style": {
+				"navigationBarTitleText": "智能助手"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#FF6B35",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "black",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "首页",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png"
+			},
+			{
+				"pagePath": "pages/user/order/list",
+				"text": "订单",
+				"iconPath": "static/tabbar/order.png",
+				"selectedIconPath": "static/tabbar/order-active.png"
+			},
+			{
+				"pagePath": "pages/user/profile/index",
+				"text": "我的",
+				"iconPath": "static/tabbar/profile.png",
+				"selectedIconPath": "static/tabbar/profile-active.png"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "校园跑腿",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F5F5F5"
+	},
+	"uniIdRouter": {}
+}
+� *cascade08��*cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08�� *cascade08��*cascade08�� *cascade08�� *cascade08�� *cascade08� �! *cascade08�!�!*cascade08�!�" *cascade08�"�#*cascade08�#�* *cascade082(file:///d:/erandRunning-front/pages.json

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for backend USER API. Includes dependencies, common utilities, and modules for User, Address, Order, and Coupon.",
+  "updatedAt": "2025-12-22T10:36:23.439801600Z"
+}

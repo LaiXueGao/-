@@ -1,0 +1,49 @@
+# 任务清单
+
+## 1. 项目初始化与规划
+- [x] 分析项目需求与现有文档 ([CLAUDE.md](file:///d:/erandRunning-front/CLAUDE.md), [USER_API.md](file:///d:/erandRunning-front/USER_API.md), [plan.md](file:///d:/erandRunning-front/plan.md))
+- [x] 创建 [implementation_plan.md](file:///C:/Users/%E5%B0%8F%E7%99%BD/.gemini/antigravity/brain/2c3a0a12-98d1-4f8f-b955-6e793403ca78/implementation_plan.md) (技术实施方案) <!-- id: 0 -->
+- [ ] 用户确认实施方案 <!-- id: 1 -->
+
+## 2. 后端开发 (Node.js/Express)
+<!-- 假设后端将存放在 server/ 目录 -->
+- [ ] **环境搭建** <!-- id: 2 -->
+    - [ ] 初始化 `server/package.json`
+    - [ ] 安装依赖 (`express`, `mysql2`, `jsonwebtoken`, `cors`, `dotenv`)
+    - [ ] 配置数据库连接
+- [ ] **认证模块 (`/api/auth`)** <!-- id: 3 -->
+    - [ ] 实现登录接口 (`POST /login`)
+    - [ ] 实现注册接口 (`POST /register`)
+    - [ ] JWT 中间件实现
+- [ ] **用户模块 (`/api/user`)** <!-- id: 4 -->
+    - [ ] 获取用户信息 (`GET /profile`)
+    - [ ] 更新用户信息 (`PUT /profile`)
+    - [ ] 头像上传 (`POST /upload/avatar`)
+- [ ] **地址模块 (`/api/address`)** <!-- id: 5 -->
+    - [ ] 地址 CRUD 接口列表
+- [ ] **订单模块 (`/api/order`)** <!-- id: 6 -->
+    - [ ] 创建订单 (`POST /create`)
+    - [ ] 订单列表与详情 (`GET /list`, `/detail`)
+    - [ ] 预估价格 (`POST /estimate`)
+    - [ ] 取消订单 (`POST /cancel`)
+- [ ] **通用与优惠券模块** <!-- id: 7 -->
+    - [ ] 优惠券列表 (`GET /coupon/list`)
+    - [ ] 通用文件上传 (`POST /common/upload`)
+
+## 3. 前端对接 (UniApp)
+- [ ] **API 客户端配置** <!-- id: 8 -->
+    - [ ] 完善 [utils/request.js](file:///d:/erandRunning-front/utils/request.js) (拦截器, 错误处理)
+    - [ ] 创建 `api/` 目录统一管理接口函数
+- [ ] **页面对接** <!-- id: 9 -->
+    - [ ] 登录页对接 (`pages/login/login`)
+    - [ ] 个人中心对接 (`pages/user/profile`)
+    - [ ] 地址管理对接 (`pages/user/address`)
+    - [ ] 下单流程对接 (`pages/order/create`)
+    - [ ] 订单列表对接 (`pages/order/list`)
+
+## 4. 验证与交付
+- [ ] **功能测试** <!-- id: 10 -->
+    - [ ] 验证全流程（从注册到下单）
+- [ ] **文档更新** <!-- id: 11 -->
+    - [ ] 更新 `walkthrough.md`
+    - [ ] 标记项目完成

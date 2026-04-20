@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/running?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: friend314
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+server:
+  port: 8082
+
+# 通义千问 DashScope 配置
+ai:
+  dashscope:
+    api-key: sk-6358498af2264fcd98cc4c436bbdbe88
+    # 使用 qwen-turbo 模型（速度快、费用低）；如需更强能力可换 qwen-plus / qwen-max
+    model: qwen-turbo
+    # API 基础地址
+    base-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+
+# 微信小程序配置
+wechat:
+  mini-program:
+    appid: wx924cdb7c1d129f69 # 已更新为您的 AppID
+    secret: 4568563d5b98ee06e33c101664731115

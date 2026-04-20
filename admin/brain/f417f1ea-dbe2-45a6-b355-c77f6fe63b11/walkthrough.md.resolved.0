@@ -1,0 +1,39 @@
+# 微信一键授权功能实现记录
+
+## 1. 实现细节
+已完成微信小程序登录的全链路逻辑实现。
+
+### 前端逻辑 (Uni-app)
+- 文件：[pages/login/login.vue](file:///d:/bishe/erandRunning-front/pages/login/login.vue)
+- 逻辑：点击“微信一键登录”时，调用 `uni.login` 获取临时登录凭证 `code`，然后将其发送到后端 `/api/auth/login`。
+
+### 后端配置 (Spring Boot)
+- **配置文件**：[application.yml](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/resources/application.yml) 中添加了微信相关的 AppID 和 Secret 配置项。
+- **网络工具**：在 [WebConfig.java](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/config/WebConfig.java) 中注册了 `RestTemplate` Bean，用于向微信服务器发起请求。
+
+### 核心业务逻辑
+- **文件**：[UserServiceImpl.java](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/service/impl/UserServiceImpl.java)
+- **步骤**：
+  1. 接收前端传来的 `code`。
+  2. 使用 `RestTemplate` 调用微信 `auth.code2Session` 接口。
+  3. 获取用户唯一的 `openid`。
+  4. 根据 `openid` 查询数据库。
+  5. 若用户不存在，则自动创建新用户并赋予默认属性。
+  6. 生成并返回 JWT Token 供后续访问。
+
+## 2. 关键代码展示
+
+### 后端调用微信接口
+```java
+String url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + wechatAppId +
+             "&secret=" + wechatSecret + "&js_code=" + code + "&grant_type=authorization_code";
+String response = restTemplate.getForObject(url, String.class);
+JSONObject jsonObject = JSON.parseObject(response);
+String openid = jsonObject.getString("openid");
+```
+
+## 3. 后续操作
+> [!IMPORTANT]
+> 由于我没有您的真实微信开发者信息，请务必完成以下步骤：
+> 1. 打开 [d:\bishe\erandRunning-backed\erandRunning\src\main\resources\application.yml](file:///d:/bishe/erandRunning-backed/erandRunning/src/main/resources/application.yml)。
+> 2. 将 `wechat.mini-program.appid` 和 `secret` 替换为您在[微信公众平台](https://mp.weixin.qq.com/)申请的真实值。

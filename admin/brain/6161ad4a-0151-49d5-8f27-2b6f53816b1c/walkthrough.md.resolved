@@ -1,0 +1,14 @@
+# 任务完成情况总结
+
+根据提供的 MySQL 数据字典 [exam.sql](file:///c:/Users/%E5%B0%8F%E7%99%BD/.gemini/antigravity/scratch/campus-errand-admin/exam.sql) 以及前端项目的路由结构，我们完成了以下内容：
+
+## 主要修改情况
+1. **网络层封装**（[src/utils/request.js](file:///c:/Users/%E5%B0%8F%E7%99%BD/.gemini/antigravity/scratch/campus-errand-admin/src/utils/request.js)）：由于前端目前缺乏与后端的通讯能力，因此封装了基于 Axios 请求与响应拦截器模块。
+2. **API 清单拆出**（`src/api/`）：
+   - 提取了与用户（C端消费者及跑腿端资料）的封禁/审核等相关接口于 `user.js`。
+   - 提取了关于订单处理、售后投诉状态变更以及提现申请审批相关接口于 `order.js`。
+   - 提取了诸如费用规则（计费逻辑设置）、优惠券下发规则以及公告资讯类的管理接口于 `config.js`。
+   - 提取了图表统计及可视化分析所需的汇总聚合接口于 `data.js`。
+
+## 下一步工作：
+后续你只需要在后端的业务控制器中定义这些对应的 Restful 路由，确保能够处理并下发标准 JSON 格式参数（譬如包含 `code: 200, data: xxx, message: 'ok'`）即可实现前后台的全链路打通。

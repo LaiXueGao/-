@@ -1,0 +1,6 @@
+# 任务：修复 Java 项目实体类相关的编译错误
+
+- [x] 分析由 IDE 截图和命令行输出提示的 [AdminConfigController.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminConfigController.java) 和 [AdminOrderController.java](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminOrderController.java) 编译异常。
+- [x] 定位 [Orders](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/entity/Orders.java#14-80)、`OrderLog`、[Coupon](file:///d:/erandRunning-backed/erandRunning/src/main/java/com/gk/erandrunning/controller/AdminConfigController.java#117-124)、`UserCoupon` 等实体类中 `createTime` 等属性的方法签名是否与 `.getCreatedAt()` 不相符。
+- [x] 修改所有的错误引用（包括 `getCreatedAt` / `setCreatedAt` 必须改为 `getCreateTime` / `setCreateTime`）。
+- [x] 使用 Maven 进行项目构建并确保能够通过编译。

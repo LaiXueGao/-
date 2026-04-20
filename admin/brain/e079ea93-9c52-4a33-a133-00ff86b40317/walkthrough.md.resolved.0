@@ -1,0 +1,36 @@
+# 订单服务类型显示优化 总结
+
+## 核心变更内容
+
+### 1. 服务类型统一映射架构
+定义了 1-10 种服务类型的统一映射关系，确保全站（用户端列表、详情，骑手端列表、详情）显示文案一致。
+
+| ID | 服务名称 | 类型图标 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 1 | 代拿快递 | 📦 | 校园内跑腿 |
+| 2 | 代买午餐 | 🍱 | 订餐跑腿 |
+| 3 | 校外服务 | 🏙️ | 校外代购等 |
+| 4 | 帮忙取 | 📥 | 通用取物 |
+| 5 | 帮忙送 | 📤 | 通用送物 |
+| 6 | 打印服务 | 🖨️ | 专属打印店跑腿 |
+| 7 | 行李代搬 | 🧳 | 搬运服务 |
+| 8 | 驿站代取 | 🏘️ | 专属快递点服务 |
+| 9 | 代买咖啡 | ☕ | AI 识别专用 |
+| 10 | 超市代购 | 🛒 | AI 识别专用 |
+
+### 2. 数据库更新 (Documentation Only)
+- 更新了 [d:\bishe\erandRunning-backed\erandRunning\exam.sql](file:///d:/bishe/erandRunning-backed/erandRunning/exam.sql) 中 `orders` 表的字段注释，使其与代码逻辑同步。
+
+### 3. 下单页面逻辑修正
+- **[create.vue](file:///d:/bishe/erandRunning-front/pages/user/order/create.vue)**: 现在能识别 `?type=pickup` 或 `?type=delivery` 参数，自动设置正确的 `serviceType`。
+- **特定服务页**: [service/print.vue](file:///d:/bishe/erandRunning-front/pages/user/service/print.vue) (6), [service/luggage.vue](file:///d:/bishe/erandRunning-front/pages/user/service/luggage.vue) (7), [service/express.vue](file:///d:/bishe/erandRunning-front/pages/user/service/express.vue) (8) 已更新下单接口调用的 `serviceType` 参数。
+
+### 4. 列表与详情显示优化
+- **[user-order-list.vue](file:///d:/bishe/erandRunning-front/components/user-order-list/user-order-list.vue)**: 完善 [getTypeName](file:///d:/bishe/erandRunning-front/pages/user/order/detail.vue#260-275) 和 [getTypeIcon](file:///d:/bishe/erandRunning-front/components/user-order-list/user-order-list.vue#222-237)，图标更加丰富，名称更加精确。
+- **[delivery-order-list.vue](file:///d:/bishe/erandRunning-front/components/delivery-order-list/delivery-order-list.vue)**: 同步显示逻辑，确保骑手看到的类型描述与用户侧一致。
+- **用户/骑手详情页**: 修复了之前只显示“配送/代购”的硬编码逻辑，现在会根据实际类型显示。
+
+## 测试建议
+1.  **帮忙取/送按钮**: 从首页点击，下单后确认订单列表中显示“帮忙取”或“帮忙送”。
+2.  **驿站/搬运/打印**: 分别从其专有页面下单，确认列表中显示对应名称和图标（如图标 🖨️ 表示打印）。
+3.  **校外服务**: 确认显示图标 🏙️ 和名称“校外服务”。

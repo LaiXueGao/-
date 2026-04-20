@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "微信登录功能已完成 AppID 和 AppSecret 的配置。后端环境已就绪，等待用户重启验证。",
+  "updatedAt": "2026-03-11T06:23:03.568566700Z",
+  "version": "2"
+}

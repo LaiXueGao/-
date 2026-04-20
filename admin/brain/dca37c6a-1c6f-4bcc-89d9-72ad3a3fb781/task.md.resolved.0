@@ -1,0 +1,11 @@
+# User Side API Backend Implementation
+
+- [ ] Research existing backend implementation <!-- id: 0 -->
+- [ ] Create detailed Implementation Plan <!-- id: 1 -->
+- [ ] Implement Authentication API <!-- id: 2 -->
+- [ ] Implement User Profile API <!-- id: 3 -->
+- [ ] Implement Address Management API <!-- id: 4 -->
+- [ ] Implement Order Management API <!-- id: 5 -->
+- [ ] Implement Coupon API <!-- id: 6 -->
+- [ ] Implement Common API (Upload) <!-- id: 7 -->
+- [ ] Verify all endpoints <!-- id: 8 -->

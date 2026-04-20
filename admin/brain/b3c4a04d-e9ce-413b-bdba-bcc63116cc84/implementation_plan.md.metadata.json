@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "修复 MyBatis TooManyResultsException 异常的计划。\n主要工作包括：\n1. 优化 FeeRuleServiceImpl 的费用规则查询，增加 LIMIT 1 兜底。\n2. 优化 OrderController 和 DeliveryController 中的 RunnerProfile 查询，增加 LIMIT 1 兜底。\n3. 提供 SQL 指令用于清理数据库中的冗余数据。",
+  "updatedAt": "2026-04-17T01:35:05.552818800Z"
+}

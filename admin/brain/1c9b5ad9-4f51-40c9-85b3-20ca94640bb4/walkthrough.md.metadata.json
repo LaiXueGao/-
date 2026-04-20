@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary":  "已修复领取功能不持久化的问题。详细说明了后端新增的领券接口逻辑、前端 API 接入情况，并提供了对应的新人券数据库初始化 SQL，确保功能正常运行。",
+  "updatedAt":  "2026-03-06T09:03:38.590007100Z"
+}
